@@ -1,0 +1,354 @@
+.upcomingAppointments {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 20.9375rem;
+  height: 100%;
+  overflow: hidden;
+  padding: var(--space-3);
+
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+
+  background:
+    radial-gradient(
+      circle at 80% 0%,
+      color-mix(in srgb, var(--color-primary-100) 45%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--glass-surface) 80%, transparent),
+      color-mix(in srgb, var(--glass-surface-soft) 65%, var(--color-primary-50))
+    );
+
+  backdrop-filter: blur(var(--glass-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--glass-backdrop-blur));
+
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--shadow-md);
+
+  // Header
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--font-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__heading-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--color-primary-700);
+  }
+
+  &__view-all {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--glass-highlight) 60%, transparent);
+
+    color: var(--color-primary-800);
+    font-size: var(--font-2xs);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    transition: background var(--transition-base);
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &:hover {
+      background: var(--glass-highlight);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-500);
+      outline-offset: 2px;
+    }
+  }
+
+  // Appointment list
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  // Appointment item
+
+  &__item {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+
+    background: color-mix(in srgb, var(--glass-highlight) 72%, transparent);
+    backdrop-filter: blur(var(--glass-backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--glass-backdrop-blur));
+
+    box-shadow: var(--shadow-sm);
+    transition:
+      background var(--transition-base),
+      transform var(--transition-base);
+
+    &:hover {
+      background: var(--glass-highlight);
+      transform: translateY(-1px);
+    }
+  }
+
+  // Avatar
+
+  &__avatar {
+    position: relative;
+    display: flex;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    border: 1px solid var(--glass-highlight);
+    border-radius: var(--radius-full);
+
+    font-size: var(--font-xs);
+    font-weight: var(--font-weight-semibold);
+
+    &.avatar-primary {
+      background: var(--color-primary-100);
+      color: var(--color-primary-700);
+    }
+    &.avatar-secondary {
+      background: var(--color-secondary-100);
+      color: var(--color-secondary-700);
+    }
+    &.avatar-warning {
+      background: var(--color-warning-light);
+      color: var(--color-warning-dark);
+    }
+    &.avatar-danger {
+      background: var(--color-danger-light);
+      color: var(--color-danger-dark);
+    }
+    &.avatar-accent {
+      background: var(--color-accent-100);
+      color: var(--color-accent-700);
+    }
+  }
+
+  &__avatar-image {
+    object-fit: cover;
+  }
+
+  &__initials {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // Patient information
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    overflow: hidden;
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--font-2xs);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__service {
+    overflow: hidden;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-3xs);
+    line-height: var(--line-height-tight);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Appointment time
+
+  &__time {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 4px var(--space-2);
+
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--color-primary-100) 90%, transparent);
+
+    color: var(--color-primary-700);
+    font-size: var(--font-3xs);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  // Status badges
+
+  &__status {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    padding: 4px var(--space-2);
+
+    border-radius: var(--radius-full);
+
+    font-size: var(--font-3xs);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+
+    &.is-confirmed {
+      background: var(--color-success-light);
+      color: var(--color-success-dark);
+    }
+    &.is-pending {
+      background: var(--color-warning-light);
+      color: var(--color-warning-dark);
+    }
+    &.is-checked-in {
+      background: var(--color-primary-100);
+      color: var(--color-primary-700);
+    }
+    &.is-cancelled {
+      background: var(--color-danger-light);
+      color: var(--color-danger-dark);
+    }
+    &.is-default {
+      background: var(--color-neutral-100);
+      color: var(--color-neutral-600);
+    }
+  }
+
+  // More options button
+
+  &__more {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-1);
+
+    border: none;
+    border-radius: var(--radius-full);
+
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background var(--transition-base);
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:hover {
+      background: color-mix(in srgb, var(--glass-highlight) 80%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-500);
+      outline-offset: 2px;
+    }
+  }
+}
+
+// Responsive styles
+
+@media (min-width: 640px) {
+  .upcomingAppointments {
+    padding: var(--space-4);
+
+    &__heading {
+      font-size: var(--font-base);
+    }
+
+    &__view-all {
+      font-size: var(--font-xs);
+    }
+
+    &__item {
+      gap: var(--space-3);
+    }
+
+    &__avatar {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    &__name {
+      font-size: var(--font-xs);
+    }
+
+    &__service {
+      font-size: var(--font-2xs);
+    }
+
+    &__time,
+    &__status {
+      font-size: var(--font-2xs);
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .upcomingAppointments {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+
+    &__item {
+      flex-wrap: wrap;
+    }
+
+    &__info {
+      flex: 1 1 calc(100% - 7rem);
+    }
+  }
+}

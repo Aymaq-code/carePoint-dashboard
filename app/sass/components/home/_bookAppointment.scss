@@ -1,0 +1,282 @@
+.bookAppointment {
+  display: flex;
+  width: 100%;
+  min-height: 20.9375rem;
+  height: 100%;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+
+  background:
+    radial-gradient(
+      circle at 85% 0%,
+      color-mix(in srgb, var(--color-primary-100) 50%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--glass-surface) 80%, transparent),
+      color-mix(in srgb, var(--glass-surface-soft) 65%, var(--color-primary-50))
+    );
+
+  backdrop-filter: blur(var(--glass-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--glass-backdrop-blur));
+
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--shadow-md);
+
+  // Main appointment button
+
+  &__main-button {
+    display: flex;
+    height: 2.5rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+
+    border: none;
+    border-radius: var(--radius-xl);
+
+    background: var(--gradient-primary);
+    color: var(--text-inverse);
+
+    font-size: var(--font-sm);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+
+    box-shadow: var(--shadow-primary);
+    transition:
+      filter var(--transition-base),
+      transform var(--transition-base);
+
+    svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      filter: brightness(1.05);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-500);
+      outline-offset: 2px;
+    }
+  }
+
+  // Quick navigation
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  &__quick-link {
+    display: flex;
+    width: 100%;
+    height: 2.5rem;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+
+    background: color-mix(in srgb, var(--glass-highlight) 72%, transparent);
+    color: var(--text-primary);
+    text-align: left;
+    font-size: var(--font-xs);
+    font-weight: var(--font-weight-medium);
+
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+
+    transition:
+      background var(--transition-base),
+      transform var(--transition-base);
+
+    &:hover {
+      background: var(--glass-highlight);
+    }
+
+    &:hover .bookAppointment__chevron {
+      transform: translateX(2px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-500);
+      outline-offset: 2px;
+    }
+  }
+
+  &__quick-icon {
+    display: flex;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--color-primary-100) 90%, transparent);
+    color: var(--color-primary-600);
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__quick-label {
+    flex: 1;
+  }
+
+  &__chevron {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    transition: transform var(--transition-base);
+  }
+
+  // Promotional card
+
+  &__promo {
+    position: relative;
+    min-height: 6.5rem;
+    margin-top: auto;
+    overflow: hidden;
+    padding: var(--space-3);
+
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-secondary-100) 95%, transparent),
+      color-mix(in srgb, var(--color-primary-100) 90%, transparent),
+      color-mix(in srgb, var(--color-primary-200) 90%, transparent)
+    );
+
+    box-shadow: var(--shadow-inner);
+  }
+
+  &__promo-content {
+    position: relative;
+    z-index: 10;
+    max-width: 68%;
+  }
+
+  &__promo-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--font-sm);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+  }
+
+  &__promo-description {
+    margin: var(--space-1) 0 0;
+    color: var(--text-secondary);
+    font-size: var(--font-3xs);
+    line-height: var(--line-height-tight);
+  }
+
+  &__promo-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+
+    margin-top: var(--space-2);
+    padding: 4px var(--space-2);
+
+    border: none;
+    border-radius: var(--radius-full);
+
+    background: var(--glass-highlight);
+    color: var(--color-primary-800);
+
+    font-size: var(--font-3xs);
+    font-weight: var(--font-weight-semibold);
+
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: background var(--transition-base);
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:hover {
+      background: var(--bg-surface);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-500);
+      outline-offset: 2px;
+    }
+  }
+
+  // Decorative background circle
+
+  &__decoration {
+    position: absolute;
+    right: -8px;
+    bottom: -16px;
+    display: flex;
+    width: 6rem;
+    height: 6rem;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: var(--radius-full);
+
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-primary-300) 70%, transparent),
+      color-mix(in srgb, var(--color-primary-400) 50%, transparent)
+    );
+
+    filter: blur(4px);
+    pointer-events: none;
+  }
+
+  // Heart illustration
+
+  &__heart-icon {
+    position: absolute;
+    z-index: 10;
+    right: var(--space-2);
+    bottom: var(--space-2);
+    width: 4.5rem;
+    height: 4.5rem;
+
+    transform: rotate(-12deg);
+
+    fill: color-mix(in srgb, var(--color-primary-500) 80%, transparent);
+    color: var(--color-primary-600);
+
+    filter: drop-shadow(0 5px 5px rgba(37, 99, 235, 0.35));
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  .bookAppointment {
+    min-height: 0;
+    height: auto;
+  }
+}

@@ -1,0 +1,67 @@
+.home {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(var(--space-3), 1.25vw, var(--space-5));
+  margin-top: var(--space-2);
+  padding: clamp(var(--space-3), 1.5vw, var(--space-6));
+
+  &_row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(
+        var(--layout-action-min),
+        0.8fr
+      );
+    align-items: stretch;
+    gap: clamp(var(--space-3), 1.25vw, var(--space-5));
+    width: 100%;
+  }
+}
+
+.dashboardLabel {
+  position: relative;
+  margin: 0;
+}
+.dashboardLabel h1 {
+  color: var(--text-primary);
+  font-size: clamp(var(--font-2xl), 2.2vw, var(--font-4xl));
+  font-weight: var(--font-weight-semibold);
+  text-shadow: var(--text-shadow-sm);
+}
+.dashboardLabel p {
+  color: var(--text-secondary);
+}
+.dashboardLabel::after {
+  position: absolute;
+  bottom: calc(var(--space-1) * -1);
+  left: 0;
+  width: var(--space-8);
+  height: 2px;
+  background: var(--gradient-info-hover);
+  content: "";
+}
+
+@media (max-width: 1200px) {
+  .home_row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bookAppointment {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .home {
+    min-height: auto;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+    padding: var(--space-3);
+  }
+  .home_row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bookAppointment {
+    grid-column: auto;
+  }
+}

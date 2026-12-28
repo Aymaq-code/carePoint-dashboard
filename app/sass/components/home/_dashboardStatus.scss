@@ -1,0 +1,212 @@
+.dashboardStatus {
+  width: 100%;
+  display: grid;
+  min-width: 0;
+  gap: var(--space-3);
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--layout-action-min)), 1fr)
+  );
+
+  &__card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    height: 100%;
+    min-width: 0;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 5.75rem;
+    padding: var(--space-4) var(--space-5);
+
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-2xl);
+
+    // Base glass surface — more opaque than before so it matches the
+    // luminous reference cards. Tone tint is layered on top per-variant.
+    background:
+      radial-gradient(
+        circle at 85% 15%,
+        color-mix(in srgb, var(--status-bg) 55%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--status-bg) 70%, var(--glass-surface)),
+        color-mix(in srgb, var(--status-bg-end) 60%, var(--glass-surface))
+      );
+
+    backdrop-filter: blur(var(--glass-backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--glass-backdrop-blur));
+
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      var(--shadow-md);
+    transition: all var(--transition-base);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        var(--shadow-lg);
+    }
+
+    // Tone variants
+
+    &--primary {
+      --status-color: var(--color-primary-600);
+      --status-bg: var(--color-primary-100);
+      --status-bg-end: var(--color-primary-50);
+      --status-shadow: var(--shadow-primary);
+    }
+
+    &--secondary {
+      --status-color: var(--color-secondary-600);
+      --status-bg: var(--color-secondary-100);
+      --status-bg-end: var(--color-secondary-50);
+      --status-shadow: var(--shadow-secondary);
+    }
+
+    &--accent {
+      --status-color: var(--color-accent-600);
+      --status-bg: var(--color-accent-100);
+      --status-bg-end: var(--color-accent-50);
+      --status-shadow: var(--shadow-accent);
+    }
+
+    &--warning {
+      --status-color: var(--color-warning-dark);
+      --status-bg: var(--color-warning-light);
+      --status-bg-end: var(--color-warning-light);
+      --status-shadow: var(--shadow-warning);
+    }
+  }
+
+  // Icon — now uses --status-shadow (previously declared but unused)
+
+  &__icon {
+    display: flex;
+    width: var(--space-12);
+    height: var(--space-12);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: var(--radius-full);
+
+    background: linear-gradient(
+      to bottom right,
+      var(--status-bg),
+      var(--status-bg-end)
+    );
+
+    color: var(--status-color);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      var(--status-shadow);
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    padding-bottom: var(--space-1);
+  }
+
+  &__value {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--font-2xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: -0.025em;
+  }
+
+  &__title {
+    overflow: hidden;
+    margin: 2px 0 0;
+    color: var(--text-secondary);
+    font-size: var(--font-xs);
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Rating — supports partial fills
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: var(--space-1);
+  }
+
+  &__star {
+    position: relative;
+    display: inline-flex;
+    line-height: 0;
+
+    .empty {
+      color: var(--color-neutral-300);
+    }
+
+    .filled {
+      position: absolute;
+      inset: 0;
+      color: var(--color-warning);
+      fill: var(--color-warning);
+    }
+  }
+
+  // Trend row
+
+  &__trend {
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: var(--space-1);
+
+    font-size: var(--font-xs);
+    font-weight: var(--font-weight-semibold);
+
+    &.up {
+      color: var(--color-success);
+    }
+    &.down {
+      color: var(--color-danger);
+    }
+    &.neutral {
+      color: var(--color-neutral-500);
+    }
+  }
+
+  // Sparkline — bleeds to right & bottom edges, matches reference
+
+  &__sparkline {
+    position: absolute;
+    z-index: 0;
+    right: 0;
+    bottom: 0;
+    width: 48%;
+    height: 62%;
+    color: var(--color-primary-400);
+
+    .dashboardStatus__card--secondary & {
+      color: var(--color-secondary-500);
+    }
+    .dashboardStatus__card--accent & {
+      color: var(--color-accent-500);
+    }
+    .dashboardStatus__card--warning & {
+      color: var(--color-warning);
+    }
+  }
+
+  &__period {
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-normal);
+  }
+}

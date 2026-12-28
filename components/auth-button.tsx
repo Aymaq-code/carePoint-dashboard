@@ -1,23 +1,23 @@
+"use client";
+
 import Link from "next/link";
 import { Button } from "./ui/button";
-import { createClient } from "@/lib/supabase/server";
-import { LogoutButton } from "./logout-button";
+import { useAccountProfile } from "@/lib/hooks/use-account-profile";
+import { useSignOut } from "@/lib/hooks/use-sign-out";
 
-export async function AuthButton() {
-  const supabase = await createClient();
+export function AuthButton() {
+  const { data: profile } = useAccountProfile();
+  const signOut = useSignOut();
 
-  // You can also use getUser() which will be slower.
-  const { data } = await supabase.auth.getClaims();
-
-  const user = data?.claims;
-
-  return user ? (
-    <div className="flex items-center gap-4">
-      Hey, {user.email}!
-      <LogoutButton />
+  return profile ? (
+    <div className="auth-controls auth-controls--signed-in">
+      Hey, {profile.email}!
+      <Button onClick={() => signOut.mutate()} disabled={signOut.isPending}>
+        {signOut.isPending ? "Signing out..." : "Log out"}
+      </Button>
     </div>
   ) : (
-    <div className="flex gap-2">
+    <div className="auth-controls">
       <Button asChild size="sm" variant={"outline"}>
         <Link href="/auth/login">Sign in</Link>
       </Button>

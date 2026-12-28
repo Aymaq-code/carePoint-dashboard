@@ -1,0 +1,10 @@
+.miniLoader {
+  width: 100%;
+
+  & h3 {
+    text-transform: capitalize;
+    font-size: var(--font-md);
+    color: var(--color-neutral-900);
+    text-shadow: var(--text-shadow-xs);
+  }
+}

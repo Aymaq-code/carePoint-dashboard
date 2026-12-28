@@ -1,0 +1,130 @@
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--space-4) * -1));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(var(--space-4));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--space-4) * -1));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(var(--space-2) * -1));
+  }
+}
+
+@mixin entrance($name, $duration: 300ms) {
+  animation: $name $duration cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.animate-slide-in {
+  @include entrance(slide-up);
+}
+.animate-slide-up {
+  @include entrance(slide-up);
+}
+.animate-slide-down {
+  @include entrance(slide-down);
+}
+.animate-slide-left {
+  @include entrance(slide-left);
+}
+.animate-slide-right {
+  @include entrance(slide-right);
+}
+.animate-fade-in {
+  @include entrance(fade-in);
+}
+.animate-scale-in {
+  @include entrance(scale-in);
+}
+.animate-pop-in {
+  @include entrance(pop-in, 400ms);
+}
+.animate-float {
+  animation: float 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-in,
+  .animate-slide-up,
+  .animate-slide-down,
+  .animate-slide-left,
+  .animate-slide-right,
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-pop-in,
+  .animate-float {
+    animation: none;
+  }
+}

@@ -46,16 +46,16 @@ export function CodeBlock({ code }: { code: string }) {
   };
 
   return (
-    <pre className="bg-muted rounded-md p-6 my-6 relative">
+    <pre className="code-block">
       <Button
         size="icon"
         onClick={copy}
         variant={"outline"}
-        className="absolute right-2 top-2"
+        className="code-block__copy-button"
       >
         {icon}
       </Button>
-      <code className="text-xs p-3">{code}</code>
+      <code className="code-block__code">{code}</code>
     </pre>
   );
 }

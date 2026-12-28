@@ -1,0 +1,49 @@
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+
+.input {
+  width: 100%;
+
+  font-family: var(--font-family-sans);
+  font-size: var(--font-sm);
+  color: var(--text-primary);
+
+  background: var(--bg-surface);
+
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+
+  padding: 0.625rem 0.875rem;
+
+  transition: all var(--transition-fast);
+  outline: none;
+
+  /* Placeholder */
+
+  &::placeholder {
+    color: var(--text-tertiary);
+    font-size: var(--font-sm);
+  }
+
+  /* Hover */
+
+  &:hover {
+    border-color: var(--border-dark);
+  }
+
+  /* Focus */
+
+  &:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(26, 111, 232, 0.15);
+  }
+
+  /* Disabled */
+
+  &:disabled {
+    background: var(--bg-surface-secondary);
+    color: var(--text-disabled);
+    cursor: not-allowed;
+  }
+}

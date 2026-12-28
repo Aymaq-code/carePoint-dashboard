@@ -1,110 +1,192 @@
-<a href="https://demo-nextjs-with-supabase.vercel.app/">
-  <img alt="Next.js and Supabase Starter Kit - the fastest way to build apps with Next.js and Supabase" src="https://demo-nextjs-with-supabase.vercel.app/opengraph-image.png">
-  <h1 align="center">Next.js and Supabase Starter Kit</h1>
-</a>
+# CarePoint Clinic Dashboard
 
-<p align="center">
- The fastest way to build apps with Next.js and Supabase
-</p>
+CarePoint is a responsive clinic and appointment management dashboard built with Next.js, React, and Supabase. It provides a polished administrative interface for reviewing clinic activity, monitoring appointments, managing patient records in the appointments table, and updating account profile information.
 
-<p align="center">
-  <a href="#features"><strong>Features</strong></a> ·
-  <a href="#demo"><strong>Demo</strong></a> ·
-  <a href="#deploy-to-vercel"><strong>Deploy to Vercel</strong></a> ·
-  <a href="#clone-and-run-locally"><strong>Clone and run locally</strong></a> ·
-  <a href="#feedback-and-issues"><strong>Feedback and issues</strong></a>
-  <a href="#more-supabase-examples"><strong>More Examples</strong></a>
-</p>
-<br/>
+## Live Demo
+
+**Live demo:** [CarePoint Dashboard](https://aymaq-code.github.io/carePoint-dashboard/)
+
+## Screenshots
+
+| Dashboard | Appointments |
+| --- | --- |
+| _Add dashboard screenshot here_ | _Add appointments screenshot here_ |
+
+| Settings | Authentication |
+| --- | --- |
+| _Add settings screenshot here_ | _Add authentication screenshot here_ |
 
 ## Features
 
-- Works across the entire [Next.js](https://nextjs.org) stack
-  - App Router
-  - Pages Router
-  - Proxy
-  - Client
-  - Server
-  - It just works!
-- supabase-ssr. A package to configure Supabase Auth to use cookies
-- Password-based authentication block installed via the [Supabase UI Library](https://supabase.com/ui/docs/nextjs/password-based-auth)
-- Styling with [Tailwind CSS](https://tailwindcss.com)
-- Components with [shadcn/ui](https://ui.shadcn.com/)
-- Optional deployment with [Supabase Vercel Integration and Vercel deploy](#deploy-your-own)
-  - Environment variables automatically assigned to Vercel project
+- **Clinic dashboard overview**
+  - Personalized greeting based on the signed-in account
+  - Appointment, patient, doctor, and rating summary cards
+  - Trend indicators and decorative sparkline charts
+  - Interactive monthly appointment calendar
+  - Upcoming appointment list
+  - Quick actions and clinic health promotion card
+- **Appointments management**
+  - Search appointments by patient name
+  - Filter by status, doctor, and date
+  - Paginated appointment table
+  - View appointment details
+  - Edit doctor, service, date, time, and status
+  - Delete appointments with confirmation
+- **Clinic insights**
+  - Monthly appointment growth
+  - On-time attendance
+  - Total clinic visits
+- **Authentication**
+  - Email and password login
+  - Google OAuth login
+  - Account registration
+  - Forgot-password flow
+  - Password update flow
+  - Authentication callback and error handling
+- **Settings**
+  - Profile display name and avatar URL updates
+  - Notification and security information
+  - Password management link
+- **Application experience**
+  - Responsive desktop and mobile layouts
+  - Loading, empty, 404, and error states
+  - Search, notification, profile, sidebar, and navigation UI
+  - Animated interface elements
 
-## Demo
+## Pages
 
-You can view a fully working demo at [demo-nextjs-with-supabase.vercel.app](https://demo-nextjs-with-supabase.vercel.app/).
+| Route | Description |
+| --- | --- |
+| `/` | Clinic dashboard |
+| `/appointments` | Appointment management and clinic insights |
+| `/settings` | Account profile and settings |
+| `/auth/login` | Login |
+| `/auth/sign-up` | Account registration |
+| `/auth/forgot-password` | Password reset request |
+| `/auth/update-password` | Password update |
+| `/auth/sign-up-success` | Registration confirmation |
+| `/protected` | Supabase protected-page example |
 
-## Deploy to Vercel
+## Tech Stack
 
-Vercel deployment will guide you through creating a Supabase account and project.
+- Next.js App Router
+- React 19
+- TypeScript
+- Supabase Authentication
+- TanStack React Query
+- SCSS/Sass
+- Radix UI primitives
+- Lucide React icons
+- ESLint
 
-After installation of the Supabase integration, all relevant environment variables will be assigned to the project so the deployment is fully functioning.
+## Getting Started
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fnext.js%2Ftree%2Fcanary%2Fexamples%2Fwith-supabase&project-name=nextjs-with-supabase&repository-name=nextjs-with-supabase&demo-title=nextjs-with-supabase&demo-description=This+starter+configures+Supabase+Auth+to+use+cookies%2C+making+the+user%27s+session+available+throughout+the+entire+Next.js+app+-+Client+Components%2C+Server+Components%2C+Route+Handlers%2C+Server+Actions+and+Middleware.&demo-url=https%3A%2F%2Fdemo-nextjs-with-supabase.vercel.app%2F&external-id=https%3A%2F%2Fgithub.com%2Fvercel%2Fnext.js%2Ftree%2Fcanary%2Fexamples%2Fwith-supabase&demo-image=https%3A%2F%2Fdemo-nextjs-with-supabase.vercel.app%2Fopengraph-image.png)
+### Prerequisites
 
-The above will also clone the Starter kit to your GitHub, you can clone that locally and develop locally.
+- Node.js 18 or later
+- npm
+- A Supabase project
 
-If you wish to just develop locally and not deploy to Vercel, [follow the steps below](#clone-and-run-locally).
+### Installation
 
-## Clone and run locally
-
-1. You'll first need a Supabase project which can be made [via the Supabase dashboard](https://database.new)
-
-2. Create a Next.js app using the Supabase Starter template npx command
-
-   ```bash
-   npx create-next-app --example with-supabase with-supabase-app
-   ```
-
-   ```bash
-   yarn create next-app --example with-supabase with-supabase-app
-   ```
-
-   ```bash
-   pnpm create next-app --example with-supabase with-supabase-app
-   ```
-
-3. Use `cd` to change into the app's directory
-
-   ```bash
-   cd with-supabase-app
-   ```
-
-4. Rename `.env.example` to `.env.local` and update the following:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=[INSERT SUPABASE PROJECT URL]
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=[INSERT SUPABASE PROJECT API PUBLISHABLE OR ANON KEY]
+```bash
+git clone <your-repository-url>
+cd care-point
+npm install
 ```
 
-> [!NOTE]
-> This example uses `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, which refers to Supabase's new **publishable** key format.
-> Both legacy **anon** keys and new **publishable** keys can be used with this variable name during the transition period. Supabase's dashboard may show `NEXT_PUBLIC_SUPABASE_ANON_KEY`; its value can be used in this example.
-> See the [full announcement](https://github.com/orgs/supabase/discussions/29260) for more information.
+### Environment Variables
 
-Both `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` can be found in [your Supabase project's API settings](https://supabase.com/dashboard/project/_?showConnect=true)
+Create `.env.local` from the example file:
 
-5. You can now run the Next.js local development server:
+```bash
+cp .env.example .env.local
+```
 
-   ```bash
-   npm run dev
-   ```
+Configure these values:
 
-   The starter kit should now be running on [localhost:3000](http://localhost:3000/).
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
 
-6. This template comes with the default shadcn/ui style initialized. If you instead want other ui.shadcn styles, delete `components.json` and [re-install shadcn/ui](https://ui.shadcn.com/docs/installation/next)
+In Supabase, enable the authentication providers used by the app and add the appropriate redirect URLs, including:
 
-> Check out [the docs for Local Development](https://supabase.com/docs/guides/getting-started/local-development) to also run Supabase locally.
+```text
+http://localhost:3000/auth/callback/
+http://localhost:3000/auth/confirm/
+http://localhost:3000/protected/
+https://aymaq-code.github.io/carePoint-dashboard/auth/callback/
+https://aymaq-code.github.io/carePoint-dashboard/auth/confirm/
+https://aymaq-code.github.io/carePoint-dashboard/protected/
+```
 
-## Feedback and issues
+### Run Locally
 
-Please file feedback and issues over on the [Supabase GitHub org](https://github.com/supabase/supabase/issues/new/choose).
+```bash
+npm run dev
+```
 
-## More Supabase examples
+Open [http://localhost:3000](http://localhost:3000).
 
-- [Next.js Subscription Payments Starter](https://github.com/vercel/nextjs-subscription-payments)
-- [Cookie-based Auth and the Next.js 13 App Router (free course)](https://youtube.com/playlist?list=PL5S4mPUpp4OtMhpnp93EFSo42iQ40XjbF)
-- [Supabase Auth and the Next.js App Router](https://github.com/supabase/supabase/tree/master/examples/auth/nextjs)
+## Available Scripts
+
+```bash
+npm run dev      # Start the development server
+npm run build    # Create a production build
+npm run lint     # Run ESLint
+```
+
+`npm run build` writes the static website to `out/` for GitHub Pages deployment.
+
+## Project Structure
+
+```text
+app/
+  appointments/       Appointment management page
+  auth/               Authentication pages and callbacks
+  protected/          Supabase protected route example
+  settings/           Account settings page
+components/
+  appointments/       Appointment table, toolbar, and pagination
+  home/               Dashboard widgets and clinic insights
+  layouts/            Application frame, header, and sidebar
+  settings/           Profile settings form
+  ui/                 Shared interface components
+lib/
+  demoData.ts         Demo patient and dashboard data
+  hooks/              Account profile and sign-out hooks
+  supabase/           Browser, server, and proxy Supabase clients
+public/
+  images/             Application images
+  svg/                Custom SVG components
+```
+
+## Data and Integration Status
+
+The dashboard and appointment demo content currently use local data in `lib/demoData.ts`. Appointment filtering, viewing, editing, and deleting are implemented in the client; they are reset when the page reloads and are not yet persisted to a database.
+
+Supabase provides authentication and account metadata/profile updates. Database-backed patient, doctor, appointment, notification, and reporting modules can be added as the next integration step.
+
+## GitHub Pages Deployment
+
+The GitHub Actions workflow builds and deploys a static export from the `main` branch. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. To enable Supabase sign-in on the demo, add the repository Actions variables `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, then add the live demo URLs above to the Supabase authentication redirect allow list.
+
+GitHub Pages serves static files only. The demo uses client-side auth flows; server-only Next.js features and server-side session refresh are not available on this host. Use a Next.js server host such as Vercel if you need the full server-rendered authentication behavior.
+
+## Sidebar Navigation
+
+The current navigation includes dashboard, appointments, patients, doctors, services, reports, and settings. The dashboard and appointments implementations are available in this repository; additional business modules can be connected to the existing Patients, Doctors, Services, and Reports routes.
+
+## Contributing
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Run `npm run lint` and `npm run build`.
+5. Open a pull request.
+
+## License
+
+_Add a license for this project._

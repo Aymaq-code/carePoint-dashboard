@@ -8,20 +8,18 @@ export function TutorialStep({
   children: React.ReactNode;
 }) {
   return (
-    <li className="relative">
+    <li className="tutorial-step">
       <Checkbox
         id={title}
         name={title}
-        className={`absolute top-[3px] mr-2 peer`}
+        className="tutorial-step__checkbox"
       />
       <label
         htmlFor={title}
-        className={`relative text-base text-foreground peer-checked:line-through font-medium`}
+        className="tutorial-step__label"
       >
-        <span className="ml-8">{title}</span>
-        <div
-          className={`ml-8 text-sm peer-checked:line-through font-normal text-muted-foreground`}
-        >
+        <span className="tutorial-step__title">{title}</span>
+        <div className="tutorial-step__description">
           {children}
         </div>
       </label>

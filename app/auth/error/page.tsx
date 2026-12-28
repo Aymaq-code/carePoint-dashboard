@@ -1,47 +1,29 @@
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Suspense } from "react";
+import { useEffect, useState } from "react";
 
-async function ErrorContent({
-  searchParams,
-}: {
-  searchParams: Promise<{ error: string }>;
-}) {
-  const params = await searchParams;
+export default function Page() {
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    setError(new URLSearchParams(window.location.search).get("error") ?? "");
+  }, []);
 
   return (
-    <>
-      {params?.error ? (
-        <p className="text-sm text-muted-foreground">
-          Code error: {params.error}
-        </p>
-      ) : (
-        <p className="text-sm text-muted-foreground">
-          An unspecified error occurred.
-        </p>
-      )}
-    </>
-  );
-}
-
-export default function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ error: string }>;
-}) {
-  return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
-        <div className="flex flex-col gap-6">
+    <div className="auth-page">
+      <div className="auth-page__content">
+        <div className="auth-form">
           <Card>
             <CardHeader>
-              <CardTitle className="text-2xl">
+              <CardTitle>
                 Sorry, something went wrong.
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <Suspense>
-                <ErrorContent searchParams={searchParams} />
-              </Suspense>
+              <p className="muted-text">
+                {error ? `Code error: ${error}` : "An unspecified error occurred."}
+              </p>
             </CardContent>
           </Card>
         </div>

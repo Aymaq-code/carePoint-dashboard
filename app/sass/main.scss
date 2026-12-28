@@ -1,0 +1,51 @@
+/* ============================================
+   CARE POINT - MAIN SASS ENTRY
+   ============================================ */
+
+/* Shared design tokens */
+@use "./abstracts/variables";
+
+/* Base reset and shared typography */
+@use "./base/reset";
+@use "./base/global";
+@use "./base/typography";
+
+/* 3. UI */
+@use "./ui/buttons";
+@use "./ui/cards";
+@use "./ui/forms";
+@use "./ui/badges";
+@use "./ui/avatar";
+@use "./ui/notifications";
+@use "./ui/logo";
+@use "./ui/miniLoader";
+@use "./ui/emptyDataMsg";
+
+/* Dashboard components */
+@use "./components/home/dashboardAdmin";
+@use "./components/home/guidAboutPage";
+@use "./components/home/dashboardStatus";
+@use "./components/home/appointmentCalender";
+@use "./components/home/upcommingAppointments";
+@use "./components/home/bookAppointment";
+@use "./components/home/footer";
+
+/* Shared app layout */
+@use "./layout/scrollbar";
+@use "./layout/container";
+@use "./layout/navbar";
+@use "./layout/header";
+
+/* Utilities */
+@use "./utilities/text";
+@use "./utilities/shadows";
+@use "./utilities/backgrounds";
+@use "./utilities/borders";
+@use "./utilities/animations";
+
+// Pages
+@use "./pages/home";
+@use "./pages/auth";
+@use "./pages/settings";
+@use "./pages/loading";
+@use "./pages/appointments";

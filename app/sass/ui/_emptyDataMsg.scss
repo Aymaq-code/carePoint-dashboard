@@ -1,0 +1,27 @@
+.emptyDataMsg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px 0;
+  box-sizing: border-box;
+
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-surface);
+  backdrop-filter: blur(var(--glass-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--glass-backdrop-blur));
+
+  h2 {
+    text-transform: capitalize;
+    font-size: var(--font-md);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-neutral-900);
+    text-shadow: var(--text-shadow-xs);
+  }
+
+  & p {
+    color: var(--color-neutral-800);
+  }
+}

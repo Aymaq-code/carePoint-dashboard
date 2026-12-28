@@ -1,0 +1,60 @@
+/* ============================================
+   BADGES
+   ============================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  font-size: var(--font-2xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+
+  padding: 0.25rem 0.625rem;
+
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+
+  /* Primary Badge */
+
+  &.badge-primary {
+    background: var(--color-primary-100);
+    color: var(--color-primary-700);
+  }
+
+  /* Success Badge */
+
+  &.badge-success {
+    background: var(--color-success-light);
+    color: var(--color-success-dark);
+  }
+
+  /* Warning Badge */
+
+  &.badge-warning {
+    background: var(--color-warning-light);
+    color: var(--color-warning-dark);
+  }
+
+  /* Danger Badge */
+
+  &.badge-danger {
+    background: var(--color-danger-light);
+    color: var(--color-danger-dark);
+  }
+
+  /* Info Badge */
+
+  &.badge-info {
+    background: var(--color-info-light);
+    color: var(--color-info-dark);
+  }
+
+  /* Neutral Badge */
+
+  &.badge-neutral {
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-700);
+  }
+}

@@ -1,0 +1,51 @@
+/* ============================================
+   GRADIENT BACKGROUND UTILITIES
+   ============================================ */
+
+.bg-gradient-primary {
+  background: var(--gradient-primary);
+}
+
+.bg-gradient-secondary {
+  background: var(--gradient-secondary);
+}
+
+.bg-gradient-accent {
+  background: var(--gradient-accent);
+}
+
+.bg-gradient-surface {
+  background: var(--gradient-surface);
+}
+
+.bg-gradient-sidebar {
+  background: var(--gradient-sidebar);
+}
+
+.bg-gradient-header {
+  background: var(--gradient-header);
+}
+
+.bg-gradient-card {
+  background: var(--gradient-card);
+}
+
+.bg-gradient-hero {
+  background: var(--gradient-hero);
+}
+
+/* ============================================
+   BACKGROUND COLOR UTILITIES
+   ============================================ */
+
+.bg-body {
+  background-color: var(--bg-body);
+}
+
+.bg-surface {
+  background-color: var(--bg-surface);
+}
+
+.bg-surface-secondary {
+  background-color: var(--bg-surface-secondary);
+}

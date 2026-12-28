@@ -1,0 +1,75 @@
+/* ============================================
+   CARD / CONTENT SYSTEM
+   ============================================ */
+
+.card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  transition:
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+  overflow: hidden;
+
+  /* Hover Card */
+
+  &.card-hover {
+    &:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+  }
+
+  /* Elevated Card */
+
+  &.card-elevated {
+    box-shadow: var(--shadow-lg);
+    border: none;
+  }
+
+  /* Flat Card */
+
+  &.card-flat {
+    box-shadow: none;
+    border: 1px solid var(--border-light);
+  }
+
+  /* Gradient Card */
+
+  &.card-gradient {
+    background: var(--gradient-card);
+  }
+}
+
+/* ============================================
+   CARD HEADER
+   ============================================ */
+
+.card-header {
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--border-light);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* ============================================
+   CARD BODY
+   ============================================ */
+
+.card-body {
+  padding: var(--space-6);
+}
+
+/* ============================================
+   CARD FOOTER
+   ============================================ */
+
+.card-footer {
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-surface-secondary);
+}

@@ -1,0 +1,519 @@
+.appointments {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(var(--space-3), 1.25vw, var(--space-5));
+  margin-top: var(--space-2);
+  padding: clamp(var(--space-3), 1.5vw, var(--space-6));
+}
+
+.appointmentsTable {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--glass-surface) 88%, transparent),
+    color-mix(in srgb, var(--glass-surface-soft) 88%, transparent)
+  );
+  box-shadow:
+    var(--shadow-lg),
+    inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: blur(var(--glass-backdrop-blur)) saturate(155%);
+  -webkit-backdrop-filter: blur(var(--glass-backdrop-blur)) saturate(155%);
+
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--glass-border);
+    background: color-mix(in srgb, var(--bg-surface) 14%, transparent);
+  }
+
+  &__select,
+  &__search {
+    display: flex;
+    min-width: 0;
+    min-height: var(--space-10);
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+    color: var(--color-primary-700);
+  }
+  &__select svg,
+  &__search svg {
+    width: var(--space-4);
+    height: var(--space-4);
+    flex: 0 0 auto;
+  }
+  &__select select,
+  &__select input,
+  &__search input {
+    width: auto;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: var(--font-xs);
+  }
+  &__select select {
+    max-width: 10rem;
+    cursor: pointer;
+  }
+  &__select input[type="date"] {
+    max-width: 8.75rem;
+  }
+  &__select input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.65;
+  }
+  &__doctorMark {
+    display: grid;
+    width: var(--space-4);
+    height: var(--space-4);
+    place-items: center;
+    color: var(--color-primary-600);
+  }
+  &__clearDate {
+    min-height: var(--space-8);
+    padding-inline: var(--space-2);
+    border: 0;
+    background: transparent;
+    color: var(--text-link);
+    font: inherit;
+    font-size: var(--font-xs);
+    cursor: pointer;
+  }
+  &__search {
+    flex: 1 1 14rem;
+    margin-left: auto;
+  }
+  &__search input {
+    flex: 1;
+    width: 100%;
+  }
+  &__search input::placeholder {
+    color: var(--text-secondary);
+  }
+
+  &__tableWrap {
+    width: 100%;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  thead {
+    background: color-mix(in srgb, var(--color-primary-100) 42%, transparent);
+  }
+  th {
+    padding: var(--space-3) var(--space-2);
+    color: var(--color-primary-900);
+    font-size: var(--font-xs);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+  }
+  th:first-child,
+  td:first-child {
+    padding-left: var(--space-4);
+    width: var(--space-8);
+  }
+  th:last-child,
+  td:last-child {
+    padding-right: var(--space-4);
+  }
+  td {
+    padding: var(--space-2);
+    border-top: 1px solid
+      color-mix(in srgb, var(--glass-border) 72%, transparent);
+    color: var(--text-primary);
+    font-size: var(--font-xs);
+    vertical-align: middle;
+  }
+  tbody tr {
+    transition: background var(--transition-fast);
+  }
+  tbody tr:hover {
+    background: color-mix(in srgb, var(--bg-surface) 22%, transparent);
+  }
+
+  &__patientAvatar {
+    display: inline-grid;
+    width: var(--space-8);
+    height: var(--space-8);
+    flex: 0 0 auto;
+    place-items: center;
+    margin-right: var(--space-2);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    background: var(--color-primary-100);
+    color: var(--color-primary-800);
+    font-size: var(--font-2xs);
+    font-weight: var(--font-weight-semibold);
+    vertical-align: middle;
+  }
+  &__patientAvatar.tone-1 {
+    background: var(--color-secondary-100);
+    color: var(--color-secondary-800);
+  }
+  &__patientAvatar.tone-2 {
+    background: var(--color-warning-light);
+    color: var(--color-warning-dark);
+  }
+  &__patientAvatar.tone-3 {
+    background: var(--color-info-light);
+    color: var(--color-info-dark);
+  }
+  &__patientAvatar.tone-4 {
+    background: var(--color-accent-100);
+    color: var(--color-accent-800);
+  }
+  &__patientName {
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+  }
+  &__date {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    white-space: nowrap;
+  }
+  &__date svg {
+    width: var(--space-3);
+    height: var(--space-3);
+    color: var(--color-primary-600);
+  }
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+    font-size: var(--font-2xs);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+  }
+  &__status i {
+    width: var(--space-2);
+    height: var(--space-2);
+    border-radius: var(--radius-full);
+    background: currentColor;
+  }
+  &__status.is-confirmed {
+    border-color: color-mix(in srgb, var(--color-success) 25%, transparent);
+    background: var(--color-success-light);
+    color: var(--color-success-dark);
+  }
+  &__status.is-checkedIn {
+    border-color: color-mix(in srgb, var(--color-primary-500) 25%, transparent);
+    background: var(--color-primary-100);
+    color: var(--color-primary-700);
+  }
+  &__status.is-pending {
+    border-color: color-mix(in srgb, var(--color-warning) 25%, transparent);
+    background: var(--color-warning-light);
+    color: var(--color-warning-dark);
+  }
+  &__status.is-cancelled {
+    border-color: color-mix(in srgb, var(--color-danger) 25%, transparent);
+    background: var(--color-danger-light);
+    color: var(--color-danger-dark);
+  }
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-1);
+  }
+  &__actions button,
+  &__close {
+    display: grid;
+    width: var(--space-8);
+    height: var(--space-8);
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+    color: var(--color-primary-700);
+    cursor: pointer;
+    transition:
+      background var(--transition-fast),
+      transform var(--transition-fast);
+  }
+  &__actions button:hover {
+    transform: translateY(-1px);
+    background: var(--color-primary-100);
+  }
+  &__actions button:nth-child(2) {
+    color: var(--color-info-dark);
+  }
+  &__actions button:nth-child(3) {
+    color: var(--color-danger);
+  }
+  &__actions svg,
+  &__close svg {
+    width: var(--space-4);
+    height: var(--space-4);
+  }
+  &__actions button:focus-visible,
+  &__pagination button:focus-visible,
+  &__close:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+  &__empty {
+    padding: var(--space-8);
+    color: var(--text-secondary);
+    text-align: center;
+  }
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--glass-border);
+  }
+  &__footer p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-xs);
+  }
+  &__pagination {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  &__pagination button {
+    display: grid;
+    min-width: var(--space-8);
+    height: var(--space-8);
+    place-items: center;
+    padding-inline: var(--space-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--bg-surface) 38%, transparent);
+    color: var(--color-primary-800);
+    font: inherit;
+    font-size: var(--font-xs);
+    cursor: pointer;
+  }
+  &__pagination button[aria-current="page"] {
+    background: var(--gradient-info);
+    color: var(--text-inverse);
+    box-shadow: var(--shadow-primary);
+  }
+  &__pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  &__pagination svg {
+    width: var(--space-4);
+    height: var(--space-4);
+  }
+  &__backdrop {
+    position: fixed;
+    z-index: var(--z-modal-backdrop);
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    background: var(--bg-overlay);
+  }
+  &__dialog {
+    position: relative;
+    width: min(100%, 32rem);
+    max-height: min(90dvh, 48rem);
+    overflow: auto;
+    padding: var(--space-6);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-2xl);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-2xl);
+  }
+  &__close {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+  }
+  &__dialogEyebrow {
+    margin: 0 0 var(--space-1);
+    color: var(--color-primary-700);
+    font-size: var(--font-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+  }
+  &__dialog h2 {
+    margin: 0 0 var(--space-4);
+    padding-right: var(--space-8);
+    font-size: var(--font-xl);
+  }
+  &__dialog dl {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+  }
+  &__dialog dl div {
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface-secondary);
+  }
+  &__dialog dt {
+    color: var(--text-secondary);
+    font-size: var(--font-xs);
+  }
+  &__dialog dd {
+    margin: var(--space-1) 0 0;
+    color: var(--text-primary);
+    font-size: var(--font-sm);
+    font-weight: var(--font-weight-medium);
+  }
+  &__editForm {
+    display: grid;
+    gap: var(--space-3);
+  }
+  &__editForm label {
+    display: grid;
+    gap: var(--space-1);
+    color: var(--text-secondary);
+    font-size: var(--font-xs);
+  }
+  &__editForm input,
+  &__editForm select {
+    min-height: var(--space-10);
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font: inherit;
+  }
+  &__dialogActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+  &__dialogActions button {
+    min-height: var(--space-10);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font: inherit;
+    cursor: pointer;
+  }
+  &__dialogActions button[type="submit"] {
+    border-color: transparent;
+    background: var(--gradient-info);
+    color: var(--text-inverse);
+  }
+}
+
+@media (max-width: 800px) {
+  .appointmentsTable__toolbar {
+    align-items: stretch;
+  }
+  .appointmentsTable__search {
+    flex-basis: 100%;
+    order: 2;
+  }
+  .appointmentsTable__tableWrap {
+    padding: var(--space-2);
+  }
+  .appointmentsTable table,
+  .appointmentsTable tbody {
+    display: block;
+  }
+  .appointmentsTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .appointmentsTable tbody {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .appointmentsTable tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, var(--bg-surface) 23%, transparent);
+  }
+  .appointmentsTable tbody td {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0;
+    border: 0;
+    font-size: var(--font-xs);
+  }
+  .appointmentsTable tbody td::before {
+    flex: 0 0 auto;
+    color: var(--text-secondary);
+    content: attr(data-label);
+    font-size: var(--font-2xs);
+  }
+  .appointmentsTable tbody td:first-child {
+    display: none;
+  }
+  .appointmentsTable tbody td[data-label="Patient"],
+  .appointmentsTable tbody td[data-label="Date & Time"],
+  .appointmentsTable tbody td[data-label="Actions"],
+  .appointmentsTable tbody td.appointmentsTable__empty {
+    grid-column: 1 / -1;
+  }
+  .appointmentsTable__actions {
+    margin-left: auto;
+  }
+  .appointmentsTable__footer {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .appointments {
+    padding: var(--space-2);
+  }
+  .appointmentsTable__toolbar {
+    padding: var(--space-2);
+  }
+  .appointmentsTable__select {
+    flex: 1 1 calc(50% - var(--space-2));
+  }
+  .appointmentsTable__select select {
+    max-width: 100%;
+  }
+  .appointmentsTable__select input[type="date"] {
+    width: 100%;
+    max-width: 100%;
+  }
+  .appointmentsTable__footer {
+    flex-direction: column;
+  }
+  .appointmentsTable__pagination {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+}
