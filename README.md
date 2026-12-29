@@ -8,13 +8,9 @@ CarePoint is a responsive clinic dashboard built with Next.js, React, and Supaba
 
 ## Screenshots
 
-| Dashboard                       | Appointments                       |
-| ------------------------------- | ---------------------------------- |
-| _Add dashboard screenshot here_ | _Add appointments screenshot here_ |
-
-| Settings                       | Authentication                       |
-| ------------------------------ | ------------------------------------ |
-| _Add settings screenshot here_ | _Add authentication screenshot here_ |
+![Screenshot](/public/screenshots/dashboard-clinic.png)
+![Screenshot](/public/screenshots/dashboard-app.png)
+![Screenshot](/public/screenshots/ipad.png)
 
 ## Features
 
@@ -72,6 +68,10 @@ CarePoint is a responsive clinic dashboard built with Next.js, React, and Supaba
 - Node.js 18 or later
 - npm
 - A Supabase project
+
+## Deploy to GitHub Pages
+
+Install and authenticate the GitHub CLI (`gh auth login`), then run `npm run deploy` to trigger the Pages workflow. Pushes to `main` also deploy automatically.
 
 ## License
 
