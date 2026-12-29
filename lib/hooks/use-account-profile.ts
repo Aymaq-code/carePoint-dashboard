@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createClient } from "@/lib/supabase/client";
+import { hasEnvVars } from "@/lib/utils";
 
 export type AccountProfile = {
   name: string;
@@ -12,6 +13,7 @@ export type AccountProfile = {
 };
 
 export const accountProfileQueryKey = ["account-profile"] as const;
+const hasSupabaseConfig = Boolean(hasEnvVars);
 
 function toAccountProfile(user: {
   email?: string;
@@ -40,7 +42,7 @@ export function useAccountProfile() {
   const queryClient = useQueryClient();
   const query = useQuery<AccountProfile | null>({
     queryKey: accountProfileQueryKey,
-    enabled: isMounted,
+    enabled: isMounted && hasSupabaseConfig,
     queryFn: async () => {
       const supabase = createClient();
       const { data, error } = await supabase.auth.getUser();
@@ -51,6 +53,8 @@ export function useAccountProfile() {
 
   useEffect(() => {
     setIsMounted(true);
+    if (!hasSupabaseConfig) return;
+
     const supabase = createClient();
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       queryClient.setQueryData(
