@@ -8,9 +8,9 @@ CarePoint is a responsive clinic dashboard built with Next.js, React, and Supaba
 
 ## Screenshots
 
-![Screenshot](/public/screenshots/dashboard-clinic.png)
-![Screenshot](/public/screenshots/dashboard-app.png)
-![Screenshot](/public/screenshots/ipad.png)
+![Clinic dashboard](./public/screenshots/dashboard-clinic.png)
+![Appointments dashboard](./public/screenshots/dashboard-app.png)
+![iPad dashboard](./public/screenshots/ipad.png)
 
 ## Features
 
